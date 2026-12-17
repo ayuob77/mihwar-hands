@@ -506,8 +506,14 @@ const REQUIRED_TEXTS: &[&str] = &[
 ];
 
 fn fixture() -> Value {
-    let p = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/gate_cases.json");
-    serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap()
+    // Stored in parts (gate_cases.json.partNN) so no single file is huge;
+    // concatenated in order they are exactly gate_cases.json.
+    let dir = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let mut parts: Vec<_> = std::fs::read_dir(&dir).unwrap().filter_map(|e| e.ok().map(|e| e.path()))
+        .filter(|p| p.file_name().unwrap().to_string_lossy().starts_with("gate_cases.json.part")).collect();
+    parts.sort();
+    let text: String = parts.iter().map(|p| std::fs::read_to_string(p).unwrap()).collect();
+    serde_json::from_str(&text).unwrap()
 }
 
 fn strings(v: &Value) -> Vec<String> {

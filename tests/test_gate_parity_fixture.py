@@ -36,7 +36,10 @@ REGENERATE = (
 
 @lru_cache(maxsize=1)
 def fixture() -> dict:
-    return json.loads(FIXTURE.read_text(encoding="utf-8"))
+    # Stored in parts (FIXTURE name + .partNN); concatenated in order they
+    # are exactly the fixture JSON.
+    parts = sorted(FIXTURE.parent.glob(FIXTURE.name + ".part*"))
+    return json.loads("".join(p.read_text(encoding="utf-8") for p in parts))
 
 
 def _gate(platform: str, gate_held: list[str], mode: str) -> g.SafetyGate:

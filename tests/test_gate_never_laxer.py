@@ -15,7 +15,8 @@ FIXTURE = Path(__file__).resolve().parents[1] / "clients/brain/gate/tests/fixtur
 
 
 def test_the_deny_check_is_never_laxer_than_mains_reading():
-    fx = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    parts = sorted(FIXTURE.parent.glob(FIXTURE.name + ".part*"))
+    fx = json.loads("".join(p.read_text(encoding="utf-8") for p in parts))
     corpus = {t[0] for k in ("texts", "probes") for t in fx[k]} | {t[0] for t in fx["fuzz"]["cases"]}
     assert len(corpus) > 20_000
     laxer = [

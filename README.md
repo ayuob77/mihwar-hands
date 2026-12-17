@@ -23,3 +23,22 @@ MCP server (`freefall mcp` engine) lets Claude Code, Codex, Cursor and other MCP
 - Windows: Rust preview client in `clients/windows` (screen capture, UI Automation, click/type, double-Esc stop).
 - Android: new client in `android/` (AccessibilityService + floating stop button), in development.
 - iOS: controlling other apps is not possible; not promised.
+
+## Install (step by step)
+
+> Honest status: Windows is a source preview, Android is in development. No ready installer yet; real-device testing is not complete. Arabic guide: [README.ar.md](README.ar.md).
+
+### Windows
+1. Install Python 3.11+, Rust (rustup.rs), and Git.
+2. Clone to a short path: `git clone https://github.com/ayuob77/mihwar-hands C:\mh` then `cd C:\mh`
+3. Brain: `pip install -e .` then `freefall serve`
+4. Client: `cd clients && cargo build -p freefall-windows --release`
+5. Safe first run (dry-run, clicks nothing): `freefall-windows --text "open notepad"`
+6. Stop instantly: press Esc twice. Your model key stays on your machine.
+
+### Android
+1. Install Android Studio, open `android/`.
+2. Build APK (Build > Build APK(s)), install on your phone (Android 8+).
+3. Enable Accessibility: Settings > Accessibility > Mihwar Hands.
+4. Approve screen capture per session only; floating stop stays visible.
+5. Always start in dry-run; confirm send/delete/pay only after reading the prompt.

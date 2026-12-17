@@ -18,3 +18,22 @@ OpenAI وAnthropic وGemini وOpenRouter وDeepSeek ومحلي Ollama/LM Studio 
 - ويندوز: عميل Rust معاينة (التقاط شاشة، UI Automation، نقر/كتابة، Esc مرتين للإيقاف).
 - أندرويد: عميل جديد قيد البناء (AccessibilityService + زر إيقاف عائم) في `android/`.
 - iOS: لا تحكم بتطبيقات الغير — لا نوعد به.
+
+## التنصيب خطوة بخطوة
+
+> الحالة بصدق: ويندوز معاينة من المصدر، أندرويد قيد البناء. لا يوجد مثبت جاهز بعد، والاختبار على جهاز حقيقي لم يكتمل.
+
+### ويندوز
+1. ثبّت Python 3.11+ وRust من rustup.rs وGit.
+2. انسخ المشروع بمسار قصير: `git clone https://github.com/ayuob77/mihwar-hands C:\mh` ثم `cd C:\mh`
+3. شغّل العقل: `pip install -e .` ثم `freefall serve`
+4. ابنِ عميل ويندوز: `cd clients && cargo build -p freefall-windows --release`
+5. جرّب بأمان أولاً (Dry-run، لا ينقر شيئاً): `freefall-windows --text "افتح المفكرة"`
+6. للإيقاف الفوري: اضغط Esc مرتين. مفتاح النموذج منك أنت ويبقى بجهازك.
+
+### أندرويد
+1. ثبّت Android Studio وافتح مجلد `android/`.
+2. ابنِ APK: Build > Build APK(s)، وثبّته على جوالك (Android 8+).
+3. فعّل خدمة إمكانية الوصول: الإعدادات > إمكانية الوصول > Mihwar Hands.
+4. وافق على التقاط الشاشة عند الطلب فقط، وزر الإيقاف العائم يبقى ظاهراً.
+5. ابدأ بـDry-run دائماً، ولا توافق على إرسال/حذف/دفع إلا بعد قراءة التأكيد.
